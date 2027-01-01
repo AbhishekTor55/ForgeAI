@@ -39,4 +39,6 @@ The Base64 output is still a private signing key. Paste it only into the GitHub 
 
 5. The release workflow builds a signed APK, packages the tracked `linux-desktop-agent/` source as a versioned ZIP, calculates SHA-256 checksums for both, and creates a GitHub Release containing all four assets.
 
+If the tag already exists and its Release page has only GitHub's automatic source archives, add all four signing secrets first. Then open **Actions → Signed Android release → Run workflow**, select the `main` branch, enter the existing tag (for example `v1.5`), and run it. The workflow uploads the generated assets to the existing Release.
+
 Keep using the same signing key for all updates. The first release signed with a new key cannot be installed as an in-place update over a debug APK or an APK signed with another key; Android will require the old app to be removed first. Removing an app can remove its local data, so export anything important before switching signing keys.
