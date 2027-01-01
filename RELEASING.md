@@ -1,6 +1,6 @@
 # Releasing ForgeAI
 
-GitHub Actions builds the debug APK on pushes and pull requests. A signed public APK is attached to a GitHub Release when a `v*` tag is pushed. Configure signing secrets before creating a release tag.
+GitHub Actions builds the debug APK on pushes and pull requests. A signed APK and a versioned ZIP of the Ubuntu desktop agent are attached to a GitHub Release when a `v*` tag is pushed. The APK, agent ZIP, and SHA-256 checksum files are release assets; generated binaries are not committed to Git. Configure signing secrets before creating a release tag.
 
 ## Create and protect the signing key
 
@@ -37,6 +37,6 @@ The Base64 output is still a private signing key. Paste it only into the GitHub 
    git push origin v1.5
    ```
 
-5. The release workflow builds a signed APK, calculates a SHA-256 checksum, and creates a GitHub Release containing both files.
+5. The release workflow builds a signed APK, packages the tracked `linux-desktop-agent/` source as a versioned ZIP, calculates SHA-256 checksums for both, and creates a GitHub Release containing all four assets.
 
 Keep using the same signing key for all updates. The first release signed with a new key cannot be installed as an in-place update over a debug APK or an APK signed with another key; Android will require the old app to be removed first. Removing an app can remove its local data, so export anything important before switching signing keys.

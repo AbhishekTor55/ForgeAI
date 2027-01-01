@@ -42,17 +42,21 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew :app:assembleRelease
 
-      - name: Prepare APK and checksum
+      - name: Prepare release assets and checksums
         id: package
         run: |
           apk='app/build/outputs/apk/release/app-release.apk'
           test -s "$apk"
-          output="ForgeAI-${GITHUB_REF_NAME}.apk"
-          cp "$apk" "$output"
-          sha256sum "$output" > "$output.sha256"
-          echo "apk=$output" >> "$GITHUB_OUTPUT"
+          apk_output="ForgeAI-${GITHUB_REF_NAME}.apk"
+          agent_output="ForgeAI-linux-desktop-agent-${GITHUB_REF_NAME}.zip"
+          cp "$apk" "$apk_output"
+          zip -r "$agent_output" linux-desktop-agent
+          sha256sum "$apk_output" > "$apk_output.sha256"
+          sha256sum "$agent_output" > "$agent_output.sha256"
+          echo "apk=$apk_output" >> "$GITHUB_OUTPUT"
+          echo "agent=$agent_output" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "${{ steps.package.outputs.apk }}" "${{ steps.package.outputs.apk }}.sha256" --title "ForgeAI $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" "${{ steps.package.outputs.apk }}" "${{ steps.package.outputs.apk }}.sha256" "${{ steps.package.outputs.agent }}" "${{ steps.package.outputs.agent }}.sha256" --title "ForgeAI $GITHUB_REF_NAME" --generate-notes
