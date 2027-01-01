@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a ForgeAI improvement
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like ForgeAI to do?
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Permissions or data involved
+      description: Mention any expected Android permission, network access, or device control.
+    validations:
+      required: false
